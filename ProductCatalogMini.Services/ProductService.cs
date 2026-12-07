@@ -49,8 +49,8 @@ namespace ProductCatalogMini.Services
         {
             var product = new Product
             {
-                Name = dto.Name,
-                Brand = dto.Brand,
+                Name = dto.Name.Trim(),
+                Brand = dto.Brand.Trim(),
                 Price = dto.Price,
                 StockQuantity = dto.StockQuantity,
                 Status = dto.Status,
@@ -62,6 +62,15 @@ namespace ProductCatalogMini.Services
             await _context.SaveChangesAsync();
         }
 
+        public async Task<bool> ProductExistsAsync(string name, string brand)
+        {
+            var normalizedName = name.Trim().ToLower();
+            var normalizedBrand = brand.Trim().ToLower();
+
+            return await _context.Products
+                .AnyAsync(p => p.Name.ToLower() == normalizedName && p.Brand.ToLower() == normalizedBrand);
+        }
+
         public async Task UpdateAsync(EditProductDto dto)
         {
             var product = await _context.Products.FindAsync(dto.Id);
@@ -70,8 +79,8 @@ namespace ProductCatalogMini.Services
                 return;
             }
 
-            product.Name = dto.Name;
-            product.Brand = dto.Brand;
+            product.Name = dto.Name.Trim();
+            product.Brand = dto.Brand.Trim();
             product.Price = dto.Price;
             product.StockQuantity = dto.StockQuantity;
             product.Status = dto.Status;

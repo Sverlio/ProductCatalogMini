@@ -10,6 +10,7 @@ namespace ProductCatalogMini.Services
     {
         private readonly ApplicationDbContext _context;
 
+
         public CategoryService(ApplicationDbContext context)
         {
             _context = context;
