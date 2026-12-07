@@ -5,6 +5,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging.Abstractions;
 using ProductCatalogData.Database;
 using ProductCatalogMini.Mappings;
+using ProductCatalogMini.Mappings.Product;
 using ProductCatalogMini.Services;
 using ProductCatalogMini.Services.Interfaces;
 
@@ -26,11 +27,14 @@ builder.Services.AddControllersWithViews(options =>
     options.Filters.Add(new AutoValidateAntiforgeryTokenAttribute());
 });
 
+
 builder.Services.AddSingleton<IMapper>(sp =>
 {
     var config = new MapperConfiguration(cfg =>
     {
         cfg.AddProfile<ProductMappingProfile>();
+        cfg.AddProfile<CategoryMappingProfile>();
+        cfg.AddProfile<SupplierMappingProfile>();
     }, NullLoggerFactory.Instance);
 
     return config.CreateMapper();
