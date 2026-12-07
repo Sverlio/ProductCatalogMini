@@ -10,7 +10,6 @@ namespace ProductCatalogMini.Services
     {
         private readonly ApplicationDbContext _context;
 
-
         public CategoryService(ApplicationDbContext context)
         {
             _context = context;
@@ -27,12 +26,20 @@ namespace ProductCatalogMini.Services
                 .ToListAsync();
         }
 
+        public async Task<bool> CategoryExistsAsync(string name)
+        {
+            var normalizedName = name.Trim().ToLower();
+
+            return await _context.Categories
+                .AnyAsync(c => c.Name.ToLower() == normalizedName);
+        }
+
         public async Task CreateAsync(CreateCategoryDto dto)
         {
             var category = new Category
             {
-                Name = dto.Name,
-                Description = dto.Description
+                Name = dto.Name.Trim(),
+                Description = dto.Description?.Trim()
             };
 
             _context.Categories.Add(category);

@@ -5,11 +5,11 @@ namespace ProductCatalogMini.ViewModels.Categories
     public class CreateCategoryViewModel
     {
         [Required(ErrorMessage = "Името на категорията е задължително.")]
-        [StringLength(80, MinimumLength = 2, ErrorMessage = "Името трябва да е между 2 и 80 символа.")]
-        [Display(Name = "Име")]
+        [StringLength(100, MinimumLength = 2, ErrorMessage = "Името трябва да е между 2 и 100 символа.")]
+        [Display(Name = "Име на категория")]
         public string Name { get; set; } = string.Empty;
 
-        [StringLength(300, ErrorMessage = "Описанието може да бъде до 300 символа.")]
+        [StringLength(500, ErrorMessage = "Описанието не може да надвишава 500 символа.")]
         [Display(Name = "Описание")]
         public string? Description { get; set; }
     }

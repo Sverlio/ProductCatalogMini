@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using AutoMapper;
+using Microsoft.AspNetCore.Mvc;
 using ProductCatalogMini.Services.DTOs.Categories;
 using ProductCatalogMini.Services.Interfaces;
 using ProductCatalogMini.ViewModels.Categories;
@@ -8,12 +9,15 @@ namespace ProductCatalogMini.Controllers
     public class CategoriesController : Controller
     {
         private readonly ICategoryService _categoryService;
+        private readonly IMapper _mapper;
 
-        public CategoriesController(ICategoryService categoryService)
+        public CategoriesController(ICategoryService categoryService, IMapper mapper)
         {
             _categoryService = categoryService;
+            _mapper = mapper;
         }
 
+        [HttpGet]
         public async Task<IActionResult> Index()
         {
             var model = new CategoriesIndexViewModel
@@ -24,28 +28,35 @@ namespace ProductCatalogMini.Controllers
             return View(model);
         }
 
+        [HttpGet]
         public IActionResult Create()
         {
             return View(new CreateCategoryViewModel());
         }
 
         [HttpPost]
-        [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create(CreateCategoryViewModel model)
         {
-            if (ModelState.IsValid)
+            if (!string.IsNullOrWhiteSpace(model.Name))
             {
-                var dto = new CreateCategoryDto
+                bool exists = await _categoryService.CategoryExistsAsync(model.Name);
+                if (exists)
                 {
-                    Name = model.Name,
-                    Description = model.Description
-                };
-
-                await _categoryService.CreateAsync(dto);
-                return RedirectToAction(nameof(Index));
+                    ModelState.AddModelError(
+                        string.Empty,
+                        "Категория с това име вече съществува.");
+                }
             }
 
-            return View(model);
+            if (!ModelState.IsValid)
+            {
+                return View(model);
+            }
+
+            var dto = _mapper.Map<CreateCategoryDto>(model);
+            await _categoryService.CreateAsync(dto);
+
+            return RedirectToAction(nameof(Index));
         }
     }
 }

@@ -2,7 +2,7 @@
 using ProductCatalogMini.Services.DTOs.Products;
 using ProductCatalogMini.ViewModels.Products;
 
-namespace ProductCatalogMini.Mappings
+namespace ProductCatalogMini.Mappings.Product
 {
     public class ProductMappingProfile : Profile
     {
