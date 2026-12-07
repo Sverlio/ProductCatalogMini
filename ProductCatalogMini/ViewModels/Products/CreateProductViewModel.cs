@@ -18,12 +18,12 @@ namespace ProductCatalogMini.ViewModels.Products
         public string Brand { get; set; } = string.Empty;
 
         [Required(ErrorMessage = "Цената е задължителна.")]
-        [Range(0.01, 1000000, ErrorMessage = "Цената трябва да бъде положително число (поне 0.01).")]
+        [Range(0.01, 1000000, ErrorMessage = "Цената трябва да бъде между 0.01 и 1000000.")]
         [Display(Name = "Цена (лв.)")]
         public decimal Price { get; set; }
 
         [Required(ErrorMessage = "Наличното количество е задължително.")]
-        [Range(0, 1000000, ErrorMessage = "Количеството не може да бъде отрицателно.")]
+        [Range(0, 1000000, ErrorMessage = "Количеството трябва да бъде между 0 и 1000000.")]
         [Display(Name = "Налично количество")]
         public int StockQuantity { get; set; }
 
