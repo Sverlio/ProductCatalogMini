@@ -26,10 +26,27 @@ namespace ProductCatalogMini.Controllers
         }
 
         [HttpGet]
+        public async Task<IActionResult> Details(int? id)
+        {
+            if (id == null)
+            {
+                return NotFound();
+            }
+
+            var product = await _productService.GetDetailsByIdAsync(id.Value);
+            if (product == null)
+            {
+                return NotFound();
+            }
+
+            return View(product);
+        }
+
+        [HttpGet]
         public async Task<IActionResult> Create()
         {
             var model = new CreateProductViewModel();
-            await PopulateDropdownsAsync(model);
+            await PopulateCreateDropdownsAsync(model);
             return View(model);
         }
 
@@ -49,7 +66,7 @@ namespace ProductCatalogMini.Controllers
 
             if (!ModelState.IsValid)
             {
-                await PopulateDropdownsAsync(model);
+                await PopulateCreateDropdownsAsync(model);
                 return View(model);
             }
 
@@ -59,7 +76,103 @@ namespace ProductCatalogMini.Controllers
             return RedirectToAction(nameof(Index));
         }
 
-        private async Task PopulateDropdownsAsync(CreateProductViewModel model)
+        [HttpGet]
+        public async Task<IActionResult> Edit(int? id)
+        {
+            if (id == null)
+            {
+                return NotFound();
+            }
+
+            var product = await _productService.GetByIdAsync(id.Value);
+            if (product == null)
+            {
+                return NotFound();
+            }
+
+            var model = _mapper.Map<EditProductViewModel>(product);
+            await PopulateEditDropdownsAsync(model);
+            return View(model);
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> Edit(int id, EditProductViewModel model)
+        {
+            if (id != model.Id)
+            {
+                return NotFound();
+            }
+
+            if (!string.IsNullOrWhiteSpace(model.Name) && !string.IsNullOrWhiteSpace(model.Brand))
+            {
+                bool exists = await _productService.ProductExistsAsync(model.Name, model.Brand, model.Id);
+                if (exists)
+                {
+                    ModelState.AddModelError(
+                        string.Empty,
+                        "Друг продукт с това име и тази марка вече съществува в каталога.");
+                }
+            }
+
+            if (!ModelState.IsValid)
+            {
+                await PopulateEditDropdownsAsync(model);
+                return View(model);
+            }
+
+            if (!_productService.Exists(model.Id))
+            {
+                return NotFound();
+            }
+
+            var dto = _mapper.Map<EditProductDto>(model);
+            await _productService.UpdateAsync(dto);
+
+            return RedirectToAction(nameof(Index));
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> Delete(int? id)
+        {
+            if (id == null)
+            {
+                return NotFound();
+            }
+
+            var product = await _productService.GetDetailsByIdAsync(id.Value);
+            if (product == null)
+            {
+                return NotFound();
+            }
+
+            return View(product);
+        }
+
+        [HttpPost, ActionName("Delete")]
+        public async Task<IActionResult> DeleteConfirmed(int id)
+        {
+            await _productService.DeleteAsync(id);
+            return RedirectToAction(nameof(Index));
+        }
+
+        private async Task PopulateCreateDropdownsAsync(CreateProductViewModel model)
+        {
+            var (categories, suppliers) = await _productService.GetDropdownDataAsync();
+
+            model.Categories = categories.Select(c => new SelectListItem
+            {
+                Value = c.Id.ToString(),
+                Text = c.Name
+            });
+
+            model.Suppliers = suppliers.Select(s => new SelectListItem
+            {
+                Value = s.Id.ToString(),
+                Text = s.CompanyName
+            });
+        }
+
+        private async Task PopulateEditDropdownsAsync(EditProductViewModel model)
         {
             var (categories, suppliers) = await _productService.GetDropdownDataAsync();
 

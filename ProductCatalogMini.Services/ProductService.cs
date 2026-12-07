@@ -62,13 +62,16 @@ namespace ProductCatalogMini.Services
             await _context.SaveChangesAsync();
         }
 
-        public async Task<bool> ProductExistsAsync(string name, string brand)
+        public async Task<bool> ProductExistsAsync(string name, string brand, int? excludeId = null)
         {
             var normalizedName = name.Trim().ToLower();
             var normalizedBrand = brand.Trim().ToLower();
 
             return await _context.Products
-                .AnyAsync(p => p.Name.ToLower() == normalizedName && p.Brand.ToLower() == normalizedBrand);
+                .AnyAsync(p =>
+                    p.Name.ToLower() == normalizedName &&
+                    p.Brand.ToLower() == normalizedBrand &&
+                    (!excludeId.HasValue || p.Id != excludeId.Value));
         }
 
         public async Task UpdateAsync(EditProductDto dto)

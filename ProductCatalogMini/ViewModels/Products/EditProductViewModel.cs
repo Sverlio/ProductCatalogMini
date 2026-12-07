@@ -1,6 +1,7 @@
 ﻿using System.ComponentModel.DataAnnotations;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using ProductCatalogData.Enums;
+using ProductCatalogMini.Validation;
 
 namespace ProductCatalogMini.ViewModels.Products
 {
@@ -26,6 +27,7 @@ namespace ProductCatalogMini.ViewModels.Products
         [Display(Name = "Налично количество")]
         public int StockQuantity { get; set; }
 
+        [ValidStockStatus]
         [Display(Name = "Статус")]
         public ProductStatus Status { get; set; }
 

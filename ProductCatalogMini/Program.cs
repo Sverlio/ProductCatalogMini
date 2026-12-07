@@ -5,7 +5,6 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging.Abstractions;
 using ProductCatalogData.Database;
 using ProductCatalogMini.Mappings;
-using ProductCatalogMini.Mappings.Product;
 using ProductCatalogMini.Services;
 using ProductCatalogMini.Services.Interfaces;
 
