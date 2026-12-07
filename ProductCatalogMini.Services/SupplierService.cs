@@ -26,13 +26,21 @@ namespace ProductCatalogMini.Services
                 .ToListAsync();
         }
 
+        public async Task<bool> SupplierExistsAsync(string companyName)
+        {
+            var normalizedName = companyName.Trim().ToLower();
+
+            return await _context.Suppliers
+                .AnyAsync(s => s.CompanyName.ToLower() == normalizedName);
+        }
+
         public async Task CreateAsync(CreateSupplierDto dto)
         {
             var supplier = new Supplier
             {
-                CompanyName = dto.CompanyName,
-                Email = dto.Email,
-                Phone = dto.Phone
+                CompanyName = dto.CompanyName.Trim(),
+                Email = dto.Email.Trim(),
+                Phone = dto.Phone.Trim()
             };
 
             _context.Suppliers.Add(supplier);

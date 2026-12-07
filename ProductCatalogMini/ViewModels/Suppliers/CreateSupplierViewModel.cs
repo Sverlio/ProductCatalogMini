@@ -11,13 +11,13 @@ namespace ProductCatalogMini.ViewModels.Suppliers
 
         [Required(ErrorMessage = "Имейлът е задължителен.")]
         [EmailAddress(ErrorMessage = "Въведете валиден имейл адрес.")]
-        [StringLength(120, ErrorMessage = "Имейлът може да бъде до 120 символа.")]
+        [StringLength(150, ErrorMessage = "Имейлът не може да надвишава 150 символа.")]
         [Display(Name = "Имейл")]
         public string Email { get; set; } = string.Empty;
 
         [Required(ErrorMessage = "Телефонът е задължителен.")]
         [Phone(ErrorMessage = "Въведете валиден телефонен номер.")]
-        [StringLength(30, ErrorMessage = "Телефонът може да бъде до 30 символа.")]
+        [StringLength(30, ErrorMessage = "Телефонът не може да надвишава 30 символа.")]
         [Display(Name = "Телефон")]
         public string Phone { get; set; } = string.Empty;
     }
