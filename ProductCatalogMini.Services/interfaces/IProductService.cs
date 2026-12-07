@@ -12,6 +12,7 @@ namespace ProductCatalogMini.Services.Interfaces
         Task UpdateAsync(EditProductDto dto);
         Task DeleteAsync(int id);
         bool Exists(int id);
+        Task<bool> ProductExistsAsync(string name, string brand);
         Task<(List<Category> Categories, List<Supplier> Suppliers)> GetDropdownDataAsync();
     }
 }
